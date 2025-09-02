@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="SalesOrderOverview">
+    <Title>Overview: EPM Sales Order 500000032</Title>
+    <Layout>
+      <MatrixLayout colCount="1" width="100%">
+        <MatrixHeadData>
+          <Toolbar id="HeaderToolbar">
+            <Button id="DeleteButton" text="Delete" tooltip="Delete Sales Order" design="Transparent" icon="sap-icon://delete" onAction="onActionDelete"/>
+          </Toolbar>
+        </MatrixHeadData>
+        <MatrixCellData rowSpan="1" colSpan="1">
+          <Panel id="SalesOrderHeaderPanel" text="Sales Order Header" collapsible="true" expanded="true">
+            <Toolbar id="HeaderPanelToolbar">
+              <ToolbarSpacer/>
+              <Link id="EditHeaderLink" text="Edit" tooltip="Edit Sales Order Header" onAction="onActionEditHeader"/>
+            </Toolbar>
+            <FormContainer id="SalesOrderHeaderForm" colCount="2">
+              <FormElement id="SalesOrderIDElement" labelFor="SalesOrderIDField">
+                <Label text="Sales Order ID"/>
+                <InputField id="SalesOrderIDField" value="500000032" readOnly="true" width="200px"/>
+              </FormElement>
+              <FormElement id="TotalGrossAmountElement" labelFor="TotalGrossAmountField">
+                <Label text="Total Gross Amount"/>
+                <FlowLayout>
+                  <InputField id="TotalGrossAmountField" value="5 631,08" readOnly="true" width="150px" type="Decimal"/>
+                  <TextView id="TotalGrossAmountCurrency" text="EUR" design="Label" style="sapUiFormElementField"/>
+                  <Button id="CopyGrossAmountButton" icon="sap-icon://copy" tooltip="Copy Gross Amount" design="Transparent" onAction="onActionCopyGrossAmount"/>
+                </FlowLayout>
+              </FormElement>
+              <FormElement id="SOLifecycleStatusElement" labelFor="SOLifecycleStatusField">
+                <Label text="SO Lifecycle Status"/>
+                <InputField id="SOLifecycleStatusField" value="New" readOnly="true" width="200px"/>
+              </FormElement>
+              <FormElement id="TotalNetAmountElement" labelFor="TotalNetAmountField">
+                <Label text="Total Net Amount"/>
+                <FlowLayout>
+                  <InputField id="TotalNetAmountField" value="4 732,00" readOnly="true" width="150px" type="Decimal"/>
+                  <TextView id="TotalNetAmountCurrency" text="EUR" design="Label" style="sapUiFormElementField"/>
+                </FlowLayout>
+              </FormElement>
+              <FormElement id="SOConfirmationStatusElement" labelFor="SOConfirmationStatusField">
+                <Label text="SO Confirmation Status"/>
+                <InputField id="SOConfirmationStatusField" value="Initial" readOnly="true" width="200px"/>
+              </FormElement>
+              <FormElement id="TotalTaxAmountElement" labelFor="TotalTaxAmountField">
+                <Label text="Total Tax Amount"/>
+                <FlowLayout>
+                  <InputField id="TotalTaxAmountField" value="899,08" readOnly="true" width="150px" type="Decimal"/>
+                  <TextView id="TotalTaxAmountCurrency" text="EUR" design="Label" style="sapUiFormElementField"/>
+                </FlowLayout>
+              </FormElement>
+              <FormElement id="SOOrderingStatusElement" labelFor="SOOrderingStatusField">
+                <Label text="SO Ordering Status"/>
+                <InputField id="SOOrderingStatusField" value="Initial" readOnly="true" width="200px"/>
+              </FormElement>
+              <FormElement id="OpportunityIDElement" labelFor="OpportunityIDField">
+                <Label text="Opportunity ID"/>
+                <InputField id="OpportunityIDField" value="{/SalesOrderHeader/OpportunityID}" readOnly="true" width="200px"/>
+              </FormElement>
+              <FormElement id="BusinessPartnerIDElement" labelFor="BusinessPartnerIDField">
+                <Label text="Business Partner ID"/>
+                <InputField id="BusinessPartnerIDField" value="100000005" readOnly="true" width="200px"/>
+              </FormElement>
+              <FormElement id="CompanyNameElement" labelFor="CompanyNameField">
+                <Label text="Company Name"/>
+                <FlowLayout>
+                  <TextView id="CompanyNameField" text="TECUM" design="Label" style="sapUiFormElementField"/>
+                  <TextView id="CompanyLegalForm" text="AG" design="Label" style="sapUiFormElementField"/>
+                </FlowLayout>
+              </FormElement>
+            </FormContainer>
+            <FlowLayout id="HeaderActionLinks" hAlign="End">
+              <Link id="CancelHeaderLink" text="Cancel" tooltip="Cancel Sales Order Processing" onAction="onActionCancelHeader"/>
+              <Link id="ConfirmHeaderLink" text="Confirm" tooltip="Confirm Sales Order" onAction="onActionConfirmHeader" enabled="true"/>
+              <Link id="GoodsIssueCreatedLink" text="Goods Issue Created" tooltip="View Goods Issue Document" onAction="onActionGoodsIssueCreated" enabled="true"/>
+              <Link id="InvoiceCreatedLink" text="Invoice Created" tooltip="View Invoice Document" onAction="onActionInvoiceCreated" enabled="true"/>
+            </FlowLayout>
+          </Panel>
+        </MatrixCellData>
+        <MatrixCellData rowSpan="1" colSpan="1">
+          <Panel id="SalesOrderItemsPanel" text="Sales Order Items" collapsible="true" expanded="true">
+            <Toolbar id="ItemsPanelToolbar">
+              <Button id="CreateItemButton" text="Create" tooltip="Create Sales Order Item" icon="sap-icon://add" onAction="onActionCreateItem" design="Transparent"/>
+              <Link id="EditItemLink" text="Edit" tooltip="Edit Sales Order Item" onAction="onActionEditItem"/>
+              <ToolbarSpacer/>
+              <Button id="TableSearchButton" icon="sap-icon://search" tooltip="Search Table" design="Transparent" onAction="onActionTableSearch"/>
+              <Button id="TableSettingsButton" icon="sap-icon://action-settings" tooltip="Table Settings" design="Transparent" onAction="onActionTableSettings"/>
+              <Button id="TableDownloadButton" icon="sap-icon://download" tooltip="Download Table Data" design="Transparent" onAction="onActionTableDownload"/>
+              <Button id="TableFullScreenButton" icon="sap-icon://full-screen" tooltip="Toggle Full Screen" design="Transparent" onAction="onActionTableFullscreen"/>
+            </Toolbar>
+            <Table id="SalesOrderItemsTable" dataSource="{/SalesOrderItems}" visibleRowCount="8" width="100%">
+              <Toolbar id="TableVariantToolbar">
+                <DropDownByKey id="StandardVariantDropdown" selectedKey="Standard" onSelect="onSelectStandardVariant" tooltip="Select Table Variant">
+                  <items>
+                    <CollectionElement text="Standard *" key="Standard"/>
+                  </items>
+                </DropDownByKey>
+                <Button id="TableVariantSettingsButton" icon="sap-icon://settings" tooltip="Manage Variants" design="Transparent"/>
+                <ToolbarSpacer/>
+              </Toolbar>
+              <Columns>
+                <Column id="ActionsColumn" width="80px">
+                  <TextView text="Actions"/>
+                  <TableStandardCell>
+                    <FlowLayout>
+                      <Button id="DeleteItemButton" icon="sap-icon://delete" tooltip="Delete Item" design="Transparent" onAction="onActionDeleteItem"/>
+                      <Link id="DetailsItemLink" text="Details" tooltip="View Item Details" onAction="onActionDetailsItem"/>
+                    </FlowLayout>
+                  </TableStandardCell>
+                </Column>
+                <Column id="SalesOrderItemPColumn" width="100px">
+                  <TextView text="Sales Order Item P..."/>
+                  <TableStandardCell>
+                    <TextView text="{ItemPosition}"/>
+                  </TableStandardCell>
+                </Column>
+                <Column id="TotalGrossAmountCol" width="120px" hAlign="Right">
+                  <TextView text="Total Gross Amount"/>
+                  <TableStandardCell>
+                    <TextView text="{TotalGrossAmount}"/>
+                  </TableStandardCell>
+                </Column>
+                <Column id="TotalNetAmountCol" width="120px" hAlign="Right">
+                  <TextView text="Total Net Amount"/>
+                  <TableStandardCell>
+                    <TextView text="{TotalNetAmount}"/>
+                  </TableStandardCell>
+                </Column>
+                <Column id="TotalTaxAmountCol" width="120px" hAlign="Right">
+                  <TextView text="Total Tax Amount"/>
+                  <TableStandardCell>
+                    <TextView text="{TotalTaxAmount}"/>
+                  </TableStandardCell>
+                </Column>
+                <Column id="ISOCurrencyCodeCol" width="100px">
+                  <TextView text="ISO Currency Code"/>
+                  <TableStandardCell>
+                    <TextView text="{CurrencyCode}"/>
+                  </TableStandardCell>
+                </Column>
+                <Column id="SOItemATPStatusCol" width="120px">
+                  <TextView text="SO Item ATP Status"/>
+                  <TableStandardCell>
+                    <TextView text="{ATPStatus}"/>
+                  </TableStandardCell>
+                </Column>
+                <Column id="ProductIDCol" width="100px">
+                  <TextView text="Product ID"/>
+                  <TableStandardCell>
+                    <TextView text="{ProductID}"/>
+                  </TableStandardCell>
+                </Column>
+                <Column id="ProductNameCol" width="200px">
+                  <TextView text="Product Name"/>
+                  <TableStandardCell>
+                    <TextView text="{ProductName}"/>
+                  </TableStandardCell>
+                </Column>
+                <Column id="ProductDescriptionCol" width="300px">
+                  <TextView text="Product Description"/>
+                  <TableStandardCell>
+                    <TextView text="{ProductDescription}"/>
+                  </TableStandardCell>
+                </Column>
+              </Columns>
+              <TableRows>
+                <CollectionElement>
+                  <ItemPosition>10</ItemPosition>
+                  <TotalGrossAmount>2 963,10</TotalGrossAmount>
+                  <TotalNetAmount>2 490,00</TotalNetAmount>
+                  <TotalTaxAmount>473,10</TotalTaxAmount>
+                  <CurrencyCode>EUR</CurrencyCode>
+                  <ATPStatus>Initial</ATPStatus>
+                  <ProductID>HT-1040</ProductID>
+                  <ProductName>Laser Professional Eco</ProductName>
+                  <ProductDescription>Print 2400 dpi image qu...</ProductDescription>
+                </CollectionElement>
+                <CollectionElement>
+                  <ItemPosition>20</ItemPosition>
+                  <TotalGrossAmount>583,10</TotalGrossAmount>
+                  <TotalNetAmount>490,00</TotalNetAmount>
+                  <TotalTaxAmount>93,10</TotalTaxAmount>
+                  <CurrencyCode>ARS</CurrencyCode>
+                  <ATPStatus>Initial</ATPStatus>
+                  <ProductID>HT-1041</ProductID>
+                  <ProductName>Laser Basic</ProductName>
+                  <ProductDescription>Up to 22 ppm color or 2...</ProductDescription>
+                </CollectionElement>
+                <CollectionElement>
+                  <ItemPosition>30</ItemPosition>
+                  <TotalGrossAmount>830,62</TotalGrossAmount>
+                  <TotalNetAmount>698,00</TotalNetAmount>
+                  <TotalTaxAmount>132,62</TotalTaxAmount>
+                  <CurrencyCode>EUR</CurrencyCode>
+                  <ATPStatus>Initial</ATPStatus>
+                  <ProductID>HT-1042</ProductID>
+                  <ProductName>Laser Allround</ProductName>
+                  <ProductDescription>Print up to 25 ppm letter...</ProductDescription>
+                </CollectionElement>
+                <CollectionElement>
+                  <ItemPosition>40</ItemPosition>
+                  <TotalGrossAmount>330,82</TotalGrossAmount>
+                  <TotalNetAmount>278,00</TotalNetAmount>
+                  <TotalTaxAmount>52,82</TotalTaxAmount>
+                  <CurrencyCode>RUB</CurrencyCode>
+                  <ATPStatus>Initial</ATPStatus>
+                  <ProductID>HT-1050</ProductID>
+                  <ProductName>Ultra Jet Super Color</ProductName>
+                  <ProductDescription>4800 dpi x 1200 dpi - up...</ProductDescription>
+                </CollectionElement>
+                <CollectionElement>
+                  <ItemPosition>50</ItemPosition>
+                  <TotalGrossAmount>117,81</TotalGrossAmount>
+                  <TotalNetAmount>99,00</TotalNetAmount>
+                  <TotalTaxAmount>18,81</TotalTaxAmount>
+                  <CurrencyCode>USD</CurrencyCode>
+                  <ATPStatus>Initial</ATPStatus>
+                  <ProductID>HT-1051</ProductID>
+                  <ProductName>Ultra Jet Mobile</ProductName>
+                  <ProductDescription>1000 dpi x 1000 dpi - up...</ProductDescription>
+                </CollectionElement>
+                <CollectionElement>
+                  <ItemPosition>60</ItemPosition>
+                  <TotalGrossAmount>404,60</TotalGrossAmount>
+                  <TotalNetAmount>340,00</TotalNetAmount>
+                  <TotalTaxAmount>64,60</TotalTaxAmount>
+                  <CurrencyCode>EUR</CurrencyCode>
+                  <ATPStatus>Initial</ATPStatus>
+                  <ProductID>HT-1052</ProductID>
+                  <ProductName>Ultra Jet Super Highspeed</ProductName>
+                  <ProductDescription>4800 dpi x 1200 dpi - up...</ProductDescription>
+                </CollectionElement>
+                <CollectionElement>
+                  <ItemPosition>70</ItemPosition>
+                  <TotalGrossAmount>117,81</TotalGrossAmount>
+                  <TotalNetAmount>99,00</TotalNetAmount>
+                  <TotalTaxAmount>18,81</TotalTaxAmount>
+                  <CurrencyCode>EUR</CurrencyCode>
+                  <ATPStatus>Initial</ATPStatus>
+                  <ProductID>HT-1055</ProductID>
+                  <ProductName>Multi Print</ProductName>
+                  <ProductDescription>1000 dpi x 1000 dpi - up...</ProductDescription>
+                </CollectionElement>
+                <CollectionElement>
+                  <ItemPosition>80</ItemPosition>
+                  <TotalGrossAmount>28 322</TotalGrossAmount>
+                  <TotalNetAmount>23 800</TotalNetAmount>
+                  <TotalTaxAmount>4 522</TotalTaxAmount>
+                  <CurrencyCode>JPY</CurrencyCode>
+                  <ATPStatus>Initial</ATPStatus>
+                  <ProductID>HT-1056</ProductID>
+                  <ProductName>Multi Color</ProductName>
+                  <ProductDescription>1200 dpi x 1200 dpi - up...</ProductDescription>
+                </CollectionElement>
+              </TableRows>
+            </Table>
+          </Panel>
+        </MatrixCellData>
+        <MatrixCellData rowSpan="1" colSpan="1">
+          <Toolbar id="FooterToolbar">
+            <MessageArea id="MessageArea" messageCount="0" messageType="Information" icon="sap-icon://message-information"/>
+            <ToolbarSpacer/>
+            <Button id="SaveButton" text="Save" tooltip="Save Changes" onAction="onActionSave"/>
+            <Button id="CancelButton" text="Cancel" tooltip="Cancel Changes" onAction="onActionCancel" design="Transparent"/>
+          </Toolbar>
+        </MatrixCellData>
+      </MatrixLayout>
+    </Layout>
+  </View>
+  <Controller name="SalesOrderOverviewController">
+    <Methods>
+      <Method name="onActionDelete">
+        <Parameters/>
+        <Action source="DeleteButton"/>
+        <Description>Handles the deletion of the sales order.</Description>
+      </Method>
+      <Method name="onActionEditHeader">
+        <Parameters/>
+        <Action source="EditHeaderLink"/>
+        <Description>Handles the action to edit the sales order header.</Description>
+      </Method>
+      <Method name="onActionCopyGrossAmount">
+        <Parameters/>
+        <Action source="CopyGrossAmountButton"/>
+        <Description>Copies the total gross amount to clipboard.</Description>
+      </Method>
+      <Method name="onActionCancelHeader">
+        <Parameters/>
+        <Action source="CancelHeaderLink"/>
+        <Description>Cancels the current header operation.</Description>
+      </Method>
+      <Method name="onActionConfirmHeader">
+        <Parameters/>
+        <Action source="ConfirmHeaderLink"/>
+        <Description>Confirms the sales order header.</Description>
+      </Method>
+      <Method name="onActionGoodsIssueCreated">
+        <Parameters/>
+        <Action source="GoodsIssueCreatedLink"/>
+        <Description>Navigates to or displays details about the goods issue document.</Description>
+      </Method>
+      <Method name="onActionInvoiceCreated">
+        <Parameters/>
+        <Action source="InvoiceCreatedLink"/>
+        <Description>Navigates to or displays details about the invoice document.</Description>
+      </Method>
+      <Method name="onActionCreateItem">
+        <Parameters/>
+        <Action source="CreateItemButton"/>
+        <Description>Handles the creation of a new sales order item.</Description>
+      </Method>
+      <Method name="onActionEditItem">
+        <Parameters/>
+        <Action source="EditItemLink"/>
+        <Description>Handles the action to edit sales order items.</Description>
+      </Method>
+      <Method name="onActionTableSearch">
+        <Parameters/>
+        <Action source="TableSearchButton"/>
+        <Description>Initiates a search within the sales order items table.</Description>
+      </Method>
+      <Method name="onActionTableSettings">
+        <Parameters/>
+        <Action source="TableSettingsButton"/>
+        <Description>Opens settings for the sales order items table.</Description>
+      </Method>
+      <Method name="onActionTableDownload">
+        <Parameters/>
+        <Action source="TableDownloadButton"/>
+        <Description>Downloads the data from the sales order items table.</Description>
+      </Method>
+      <Method name="onActionTableFullscreen">
+        <Parameters/>
+        <Action source="TableFullScreenButton"/>
+        <Description>Toggles full-screen mode for the sales order items table.</Description>
+      </Method>
+      <Method name="onSelectStandardVariant">
+        <Parameters/>
+        <Action source="StandardVariantDropdown"/>
+        <Description>Handles selection of a table variant.</Description>
+      </Method>
+      <Method name="onActionDeleteItem">
+        <Parameters/>
+        <Action source="DeleteItemButton"/>
+        <Description>Deletes a selected sales order item.</Description>
+      </Method>
+      <Method name="onActionDetailsItem">
+        <Parameters/>
+        <Action source="DetailsItemLink"/>
+        <Description>Navigates to the details of a selected sales order item.</Description>
+      </Method>
+      <Method name="onActionSave">
+        <Parameters/>
+        <Action source="SaveButton"/>
+        <Description>Saves all changes made to the sales order.</Description>
+      </Method>
+      <Method name="onActionCancel">
+        <Parameters/>
+        <Action source="CancelButton"/>
+        <Description>Cancels all unsaved changes and reverts to the previous state.</Description>
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>
